@@ -77,6 +77,27 @@ for (const [name, read] of movies) {
     } catch {
       continue;
     }
+    if (dec.planes !== undefined) {
+      // Sorenson: compare the decoder's own YUV planes, so colour conversion doesn't enter into it.
+      const w = (t.width + 3) & ~3, h = (t.height + 3) & ~3, cw = w >> 2, ch = h >> 2;
+      execFileSync('ffmpeg', ['-y', '-v', 'error', '-ignore_editlist', '1', '-i', src, '-map', `0:v:${ti}`, '-fps_mode', 'passthrough', '-frames:v', String(n), '-f', 'rawvideo', '-pix_fmt', 'yuv410p', ref]);
+      const want = fs.readFileSync(ref);
+      const out = new Uint8ClampedArray(t.width * t.height * 4);
+      let o = 0, worst = 0;
+      for (let i = 0; i < n && o + w * h + 2 * cw * ch <= want.length; i++) {
+        const smp = t.samples[i];
+        dec.decode(bytes.subarray(smp.offset, smp.offset + smp.size), out);
+        for (const [p, pw, ph] of [[dec.planes[0], w, h], [dec.planes[1], cw, ch], [dec.planes[2], cw, ch]]) {
+          for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) worst = Math.max(worst, Math.abs(p.data[y * p.stride + x] - want[o++]));
+        }
+      }
+      if (worst) {
+        s.differ++;
+        bad++;
+        console.log(`DIFFER ${name} track ${ti} (${key}): max ${worst}`);
+      } else s.exact++;
+      continue;
+    }
     const want = fs.readFileSync(ref);
     const size = t.width * t.height * 4;
     const out = new Uint8ClampedArray(size);

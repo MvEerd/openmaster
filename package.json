@@ -19,7 +19,7 @@
     "fflate": "0.8.2"
   },
   "private": true,
-  "license": "MIT",
+  "license": "MIT AND LGPL-2.1-or-later",
   "engines": {
     "node": ">=24"
   }

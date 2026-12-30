@@ -53,8 +53,8 @@ Two optional aids for contributors; neither puts disc data in the repository.
 - `.env.local` with `OPENMASTER_DISC=<path to your image>` makes the dev server expose the image, and
   `http://localhost:5173/?disc=/__disc` imports it without the file picker.
 - `npm run verify-disc -- <path to your image>` decodes the first frames of every movie on the disc and
-  compares them with ffmpeg (which must be on `PATH`). On the English 1998 disc all 950 Cinepak,
-  Animation and Graphics movies match exactly.
+  compares them with ffmpeg (which must be on `PATH`). On the English 1998 disc all 976 Cinepak,
+  Animation, Graphics and Sorenson movies match exactly.
 
 ## How it works
 
@@ -64,7 +64,7 @@ your disc image ──► src/import   ISO 9660 reader, InstallShield 5 cabinet 
                          ▼
                     src/engine    640×480 frame, scenes, widgets, asset access
                     src/formats   BMP (RLE8, 8/16/24-bit), INI-style configs, WAV (PCM, IMA ADPCM)
-                    src/qt        QuickTime: demuxer, Cinepak / Animation (RLE) / Graphics (SMC) video,
+                    src/qt        QuickTime: demuxer, Cinepak / Animation (RLE) / Graphics (SMC) / Sorenson 1 video,
                                   IMA ADPCM sound, and a small <video>-like player
                          │
                     src/scenes, src/area15, src/colosseum, src/garage, src/build   the game itself
@@ -79,8 +79,7 @@ Nothing is converted during import: files are stored as they are on the disc and
 | Area | State |
 |---|---|
 | Disc import (ISO 9660, raw 2352-byte images, mounted folder; InstallShield cabinet) | done; cabinet extraction is byte-identical to `unshield` on the test disc |
-| Movies: Cinepak, Animation (RLE 8/16/24/32-bit), Graphics (SMC), multi-track clips with edit lists | done, bit-exact against ffmpeg |
-| Movies: Sorenson Video 1 (26 clips: the tower's product films and a few City / Garage clips) | **not yet** — sound plays, the picture stays blank |
+| Movies: Cinepak, Animation (RLE 8/16/24/32-bit), Graphics (SMC), Sorenson Video 1, multi-track clips with edit lists | done, bit-exact against ffmpeg |
 | Sound: PCM and IMA ADPCM WAV, QuickTime `ima4` and MS-IMA tracks | done |
 | Brick protocol: framing, direct commands, unlock, battery, program download | unit-tested; verified on the original tower (see [docs/radio.md](docs/radio.md)) |
 | Workshop: link, diagnostics, manual drive, gamepad, routes, recording, calibration | working |
@@ -117,4 +116,7 @@ software works with.
 The repository and the published site contain none of the original program, its data or its media.
 Use the game mode only with a disc you own, and do not redistribute what you import.
 
-The code is released under the [MIT License](LICENSE).
+The code is released under the [MIT License](LICENSE), with one exception: the Sorenson Video 1 decoder
+(`src/qt/svq1.ts`, `src/qt/svq1-tables.ts`) is a port of FFmpeg's and is under the
+[GNU LGPL 2.1 or later](LICENSES/LGPL-2.1.txt). The source of those files is in this repository, which is
+what the LGPL asks of anyone who redistributes the built site.

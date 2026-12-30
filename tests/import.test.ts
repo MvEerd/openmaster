@@ -146,3 +146,12 @@ test('Apple Graphics: one-colour fill, then a repeat of the previous block', () 
   assert.deepEqual([...out.slice(0, 4)], [200, 100, 50, 255]);
   assert.deepEqual([...out.slice(out.length - 4)], [200, 100, 50, 255]);
 });
+
+test('Sorenson Video 1: junk input is ignored without throwing', async () => {
+  const { Svq1 } = await import('../src/qt/svq1.ts');
+  const dec = new Svq1(32, 32);
+  const out = new Uint8ClampedArray(32 * 32 * 4);
+  dec.decode(new Uint8Array(64).fill(0xff), out);
+  dec.decode(Uint8Array.from([0, 0x80, 0, 0, 0, 0]), out);
+  assert.equal(dec.planes, null);
+});
