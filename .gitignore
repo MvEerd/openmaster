@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.local
+.claude/
+# Never commit disc contents.
+*.iso
+*.bin
+*.cue
+*.cab
+*.mov
+public/game/
+tests/local/

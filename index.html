@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080d12" />
+    <link rel="icon" href="openmaster-icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>OpenMaster — drive and play the 1998 CyberMaster in your browser</title>
+    <meta name="description" content="An open, unofficial re-implementation of the CyberMaster CD-ROM engine and radio tower protocol. Bring your own disc, or just connect the tower and drive." />
+    <link rel="stylesheet" href="/src/styles/shell.css" />
+    <link rel="stylesheet" href="/src/styles/home.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="./"><img src="openmaster-icon.svg" alt="" />OpenMaster<span></span></a>
+      <nav aria-label="Sections">
+        <a href="./" aria-current="page">Home</a>
+        <a href="play.html">Play</a>
+        <a href="workshop.html">Workshop</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Unofficial · open source · runs in your browser</p>
+          <h1>A 1998 radio robot, <em>back on the air.</em></h1>
+          <p class="lede">OpenMaster re-implements the engine of the CyberMaster CD-ROM and the protocol of its radio tower, so the set works again on a modern computer. Play the original from your own disc, or skip it and simply drive.</p>
+          <div class="facts"><span class="pill">No install</span><span class="pill">No plug-ins</span><span class="pill">Nothing uploaded</span><span class="pill">Web Serial · 2400 8O1</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><i class="ring"></i><i class="ring"></i><i class="ring"></i>
+          <svg viewBox="0 0 120 150" fill="none">
+            <path d="M60 54v58" stroke="#f08a54" stroke-width="5" stroke-linecap="round" />
+            <circle cx="60" cy="48" r="8" fill="#f08a54" />
+            <rect x="22" y="112" width="76" height="28" rx="6" fill="#12333c" stroke="#55d6d0" stroke-width="3" />
+            <g fill="#55d6d0"><circle cx="42" cy="126" r="4.5" /><circle cx="60" cy="126" r="4.5" /><circle cx="78" cy="126" r="4.5" /></g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="choices">
+        <article class="panel choice">
+          <p class="eyebrow">01 / The original game</p>
+          <h2>Play from your own disc</h2>
+          <p>Drop in an image of the CD-ROM. OpenMaster reads the disc, unpacks its installer and plays the 1998 movies and sounds directly — no conversion, no emulator, about a minute.</p>
+          <div id="importer"></div>
+          <p class="muted">The disc is not included and never will be. You need your own copy of set 8482’s CD-ROM.</p>
+        </article>
+        <article class="panel choice">
+          <p class="eyebrow">02 / Just the hardware</p>
+          <h2>Workshop</h2>
+          <p>No disc needed. Plug the tower into a serial or USB-serial port and control the brick straight from the page.</p>
+          <ul>
+            <li>Connect, unlock, read the battery, run link diagnostics</li>
+            <li>Drive with the keyboard, on-screen pad or a gamepad</li>
+            <li>Draw routes, record a drive, replay it on the floor</li>
+            <li>Calibrate distance and turning for your own build</li>
+          </ul>
+          <p class="support" id="serial-missing" hidden>This browser has no Web Serial, so it cannot reach the tower. Use Chrome or Edge on a desktop computer.</p>
+          <div class="spacer"></div>
+          <a class="button primary cta" href="workshop.html">Open the workshop</a>
+        </article>
+      </section>
+
+      <section class="how" aria-label="How it works">
+        <article><p class="num">A</p><h3>Your disc stays yours</h3><p>The image is opened locally: ISO 9660, the InstallShield archive, QuickTime movies with Cinepak, Animation and Graphics video and ADPCM sound are all decoded by code in this page. The result is kept in this browser’s private storage.</p></article>
+        <article><p class="num">B</p><h3>The engine is new</h3><p>Scenes, menus, building instructions, the route planner and the program compiler were rebuilt in TypeScript from a study of the original program. The source is open; the documentation explains each part.</p></article>
+        <article><p class="num">C</p><h3>The tower speaks serial</h3><p>The radio tower is a serial device: <code>2400 baud, 8 data bits, odd parity</code>. With a USB-serial adapter and Web Serial, the page talks to the brick the same way the original driver did.</p></article>
+      </section>
+    </main>
+    <footer class="site-footer">OpenMaster is an independent, unofficial interoperability project. It contains no LEGO software, artwork, video or sound: the game runs only from a disc you supply, and that data never leaves your browser. LEGO®, Technic® and CyberMaster® are trademarks of the LEGO Group, which does not sponsor, authorise or endorse this project.</footer>
+    <script type="module" src="/src/home.ts"></script>
+  </body>
+</html>

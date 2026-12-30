@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "OpenMaster",
+  "short_name": "OpenMaster",
+  "description": "Drive a 1998 CyberMaster robot from the browser, and play the original CD-ROM from your own disc.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d12",
+  "theme_color": "#080d12",
+  "icons": [
+    { "src": "openmaster-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

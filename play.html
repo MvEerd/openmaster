@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080d12" />
+    <link rel="icon" href="openmaster-icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Play — OpenMaster</title>
+    <link rel="stylesheet" href="/src/styles/shell.css" />
+    <link rel="stylesheet" href="/src/styles/play.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="./"><img src="openmaster-icon.svg" alt="" />OpenMaster<span></span></a>
+      <nav aria-label="Sections">
+        <a href="./">Home</a>
+        <a href="play.html" aria-current="page">Play</a>
+        <a href="workshop.html">Workshop</a>
+      </nav>
+    </header>
+    <main class="stage">
+    <div id="screen"></div>
+    <div id="bar">
+      <div class="bar-group">
+        <button id="mute" aria-pressed="false" title="Mute or unmute all game audio">Sound: on</button>
+        <button id="fullscreen" title="Show the game full screen">Full screen</button>
+        <button id="modern-toggle" aria-pressed="false" title="Show or hide the extra tools below the game">Tools: off</button>
+        <button id="install-app" hidden>Install app</button>
+      </div>
+      <div class="bar-group tower">
+        <span class="tower-label">Tower</span><span id="brick-status"></span>
+        <button id="connect">Connect</button>
+        <button id="reconnect" hidden>Reconnect</button>
+        <button id="unlock">Unlock brick</button>
+      </div>
+      <details id="technical-log"><summary>Connection log</summary><pre id="log"></pre></details>
+    </div>
+    <section id="modern-panel" aria-label="Modern hardware diagnostics">
+      <div class="workshop-heading"><span class="section-code">OPENMASTER / CONTROL LINK</span><h2>Machine controls</h2><p class="panel-subtitle">Tower connection, saved routes and build calibration.</p></div>
+      <div class="workbench-tabs" role="tablist" aria-label="Workbench tools">
+        <button type="button" role="tab" aria-selected="true" aria-controls="link-tools" id="tab-link" data-tool="link-tools">01 / Tower</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="route-tools" id="tab-routes" data-tool="route-tools" tabindex="-1">02 / Routes</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="tune-tools" id="tab-tune" data-tool="tune-tools" tabindex="-1">03 / Tune</button>
+      </div>
+      <div id="link-tools" role="tabpanel" aria-labelledby="tab-link">
+      <h3>Make contact.</h3><p class="tool-description">Connect your radio tower using the controls below the game. If your brick isn’t answering, check the link here.</p>
+      <div id="diagnostics">
+        <button id="diagnose">Check tower link</button>
+        <button id="safe-stop">Safe stop motors</button>
+      </div>
+      <p class="tool-footnote">A link check confirms communication. It does not test the wheels or attachments.</p>
+      </div>
+      <div id="route-tools" role="tabpanel" aria-labelledby="tab-routes" hidden>
+        <h3>Keep your creations.</h3><p class="tool-description">Take all five Draw’n’Drive maps with you. Back them up before experimenting with a new route.</p>
+        <div class="route-preview" aria-live="polite">
+          <div class="route-preview-title"><strong id="route-preview-name">Map 1</strong><span id="route-preview-state">No route yet</span></div>
+          <div class="route-stats"><div><strong id="route-distance">0 m</strong><span>distance</span></div><div><strong id="route-turns">0</strong><span>turns</span></div><div><strong id="route-events">0</strong><span>events</span></div></div>
+          <p id="route-preview-detail">Add route points in Draw’n’Drive to see a preview.</p>
+        </div>
+        <div class="tool-actions"><button id="export-routes">↓ Save routes to file</button><button id="import-routes">↑ Load routes from file</button></div>
+        <input id="route-file" type="file" accept="application/json,.json" hidden />
+        <p class="tool-footnote">Loading a file replaces your five saved maps. Revisit Area 15 after loading.</p>
+      </div>
+      <div id="tune-tools" role="tabpanel" aria-labelledby="tab-tune" hidden>
+      <h3>Built your way.</h3><p class="tool-description">Tune travel and turning for your wheel size, gearing and floor surface. Keep the same build throughout each test.</p>
+      <details id="calibration-guide">
+        <summary>Interactive calibration guide</summary>
+        <p class="guide-note"><strong>Before you start:</strong> calibration is specific to the wheels, gearing, battery level, surface, and tool build. It is optional and only useful when the physical truck is assembled consistently.</p>
+        <p><strong>1.</strong> Connect and unlock the brick. Put it on a clear floor and leave the original values in place for the first test.</p>
+        <p><strong>2. Straight test:</strong> put the model on a clear floor, then let OpenMaster create and run a temporary one-metre route. Measure how far it travels.</p>
+        <p><button id="guide-run-distance">Run 1 m distance check</button> <span id="guide-run-distance-status" role="status" aria-live="polite">Requires a connected, unlocked brick. Your saved maps stay untouched.</span></p>
+        <p>
+          <label>Commanded metres <input id="guide-distance-commanded" type="number" min="0.01" step="0.01" value="1" /></label>
+          <label>Actual metres <input id="guide-distance-actual" type="number" min="0.01" step="0.01" /></label>
+          <button id="guide-calc-distance">Calculate travel value</button>
+        </p>
+        <p><strong>3. Turn test:</strong> OpenMaster creates a short 30 cm approach, one 90° turn, and a 30 cm exit. Mark the starting direction and measure the final heading.</p>
+        <p><button id="guide-run-angle">Run 90° turn check</button> <span id="guide-run-angle-status" role="status" aria-live="polite">Keep the same wheels, gearing, and surface between runs.</span></p>
+        <p><button id="stop-calibration-run" hidden>Stop calibration run</button></p>
+        <p>
+          <label>Commanded degrees <input id="guide-angle-commanded" type="number" min="1" step="1" value="90" /></label>
+          <label>Actual degrees <input id="guide-angle-actual" type="number" min="1" step="1" /></label>
+          <button id="guide-calc-angle">Calculate turn value</button>
+        </p>
+        <p><strong>4.</strong> Open the values below to review and save your changes. If the tool moves the wrong way, reverse its direction. Saving updates local settings; the next route uses them.</p>
+      </details>
+      <details id="advanced-calibration">
+        <summary>Advanced calibration values</summary>
+        <div id="calibration" aria-label="Brick calibration">
+          <strong>Stored values</strong>
+          <label>counts/m <input id="cal-pixel" type="number" min="1" max="2000" step="1" /></label>
+          <label>counts/90° <input id="cal-angle" type="number" min="1" max="500" step="1" /></label>
+          <label>turn override <input id="cal-turn" type="number" min="0" max="1000" step="1" /></label>
+          <label>tool <select id="cal-lever"><option value="0">normal</option><option value="1">reversed</option></select></label>
+          <button id="save-calibration">Save calibration</button>
+          <button id="reset-calibration">Reset</button>
+        </div>
+      </details>
+      </div>
+      <div id="diagnostic-status" role="status" aria-live="polite"><strong id="diagnostic-verdict">Workshop ready</strong><span id="diagnostic-detail">Choose a tool above. Your game stays in view.</span></div>
+    </section>
+    </main>
+    <footer class="site-footer">OpenMaster is an independent, unofficial interoperability project. It contains no LEGO software, artwork, video or sound: the game runs only from a disc you supply, and that data never leaves your browser. LEGO®, Technic® and CyberMaster® are trademarks of the LEGO Group, which does not sponsor, authorise or endorse this project.</footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

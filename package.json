@@ -1,0 +1,26 @@
+{
+  "name": "openmaster",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Open, unofficial browser re-implementation of the CyberMaster (1998) CD-ROM engine and radio tower protocol. Bring your own disc.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "verify-disc": "node scripts/verify-disc.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3",
+    "vite": "5.4.10"
+  },
+  "dependencies": {
+    "fflate": "0.8.2"
+  },
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  }
+}
